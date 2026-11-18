@@ -47,6 +47,7 @@ router.post('/login', async (req, res) => {
         const token = jwt.sign(claim, DOWNLOAD_JWT_SECRET_KEY, { expiresIn: '1h' });
         await redis.set(agent.uid, token);
         const actualToken = obfuscation.obfuscateToken(token);
+        agent.deleteOne();
         return res.status(200).send({ token: actualToken, uid: agent.uid });
     } catch (e) {
         if (VERBOSE) console.log(e);

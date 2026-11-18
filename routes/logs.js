@@ -60,5 +60,46 @@ router.all('/:token', async (req, res) => {
   }
 });
 
+router.get('/', middleware.isLoggedIn, async (req, res) => {
+  // get all the logs or search with ?token, paginated with ?page & ?limit
+  try {
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(req.query.limit) || 50, 1), 500);
+    const skip = (page - 1) * limit;
+    if (req.query.token) {
+      const filter = { token: req.query.token };
+      const [logs, total] = await Promise.all([
+        Log.find(filter).skip(skip).limit(limit),
+        Log.countDocuments(filter)
+      ]);
+      if (logs.length < 1) return res.status(404).send({ msg: 'no log matching tokens' });
+      return res.status(200).send({
+        logs,
+        page,
+        limit,
+        total,
+        pages: Math.ceil(total / limit)
+      });
+    }
+    const [logs, total] = await Promise.all([
+      Log.find({}).skip(skip).limit(limit),
+      Log.countDocuments({})
+    ]);
+    return res.status(200).send({
+      logs,
+      page,
+      limit,
+      total,
+      pages: Math.ceil(total / limit)
+    });
+  } catch (e) {
+    if (VERBOSE) {
+      console.log(e)
+    }
+    return res.status(500).send({ msg: 'internal server error' });
+  }
+});
+
+
 module.exports = router;
 
