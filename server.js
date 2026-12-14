@@ -48,6 +48,7 @@ async function initAdmin() {
   console.log(`[b0mb] admin created!`);
   console.log(`[b0mb] OTP: otpauth://totp/${process.env.ADMIN_USER}@b0mb?secret=${encoded_totp}`);
   qrcode.generate(`otpauth://totp/${process.env.ADMIN_USER}@b0mb?secret=${encoded_totp}`, { small: true });
+  console.log(`[b0mb] download the vpn file: curl --location 'https://${process.env.DOMAIN}/settings/operator_vpn' --header 'Content-Type: application/json'  --header 'Authorization: Bearer PASTE_YOUR_TOKEN_HERE' --data '{"operator": "p4p1"}' | jq -r .context > file.ovpn `);
 }
 
 mongoose.connect(process.env.MONGO_URI).then(() => {
