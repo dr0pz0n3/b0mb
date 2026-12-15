@@ -119,7 +119,10 @@ connect = stunnel.${DOMAIN}:443`;
 
     // write configs into unit folder
     fs.writeFileSync(path.join(unitPath, 'dropbox/client.ovpn'), ovpnConfig);
-    fs.writeFileSync(path.join(unitPath, 'dropbox/stunnel.conf'), stunnelConfig);
+    const stunnelConfPath = path.join(unitPath, 'dropbox/stunnel.conf');
+    if (!fs.existsSync(stunnelConfPath)) {
+      fs.writeFileSync(stunnelConfPath, stunnelConfig);
+    }
     return true;
   } catch (e) {
     if (VERBOSE) console.log(e);
