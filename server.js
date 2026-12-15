@@ -21,7 +21,6 @@ app.use(cookieParser());
 app.use(helmet());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: false }));
-app.use('/public', express.static('public'));
 
 // routes
 var auth = require('./routes/auth');
@@ -64,10 +63,7 @@ app.use('/settings', settings);
 app.use('/agents', agents);
 app.use('/auth', agentAccept);
 app.use('/l', logs);
-app.get("/", function (_req, res) {
-  return res.status(200).send(`b0mb online`);
-});
-
+app.use('/', express.static('public'));
 
 const server = http.createServer(app);
 server.listen(8000,() => {
