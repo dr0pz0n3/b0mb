@@ -109,7 +109,7 @@ ${ta}</tls-auth>`;
     // stunnel client config
     const stunnelConfig = `client = yes
 foreground = yes
-CAfile = /home/p4p1-live/loot/certs/b0mb.crt
+CAfile = /etc/ssl/certs/ca-certificates.crt
 verify = 2
 checkHost = stunnel.${DOMAIN}
 
